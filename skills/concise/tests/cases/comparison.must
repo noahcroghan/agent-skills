@@ -1,0 +1,16 @@
+SQLite
+PostgreSQL
+single file || one file || single-file
+WAL
+PRAGMA journal_mode=WAL;
+281 TB
+JSONB
+row-level security
+PostGIS
+pgvector
+PgBouncer
+single-user desktop
+pgloader
+FTS5
+tsvector
+multi-user

@@ -1,0 +1,22 @@
+test_upload_large_file
+tests/test_uploads.py
+TimeoutError: upload exceeded 30s
+UploadClient.send()
+src/client/upload.py
+2 GB
+8 MiB
+iter_chunks()
+chunk_size
+8 * 1024 * 1024
+pytest tests/test_uploads.py -k large
+11
+pytest -x
+412
+Windows
+_open_stream()
+chunked
+v1
+411 Length Required
+memory
+fallback
+?
