@@ -4,7 +4,7 @@ All REST calls here are GETs; GraphQL calls are queries, never mutations. Use cr
 
 ## PR, checks, and diff
 
-Pass a PR URL, or run from the correct clone with a PR number. For a PR number outside its clone, use `gh pr view "$target" --repo OWNER/REPO` or use the URL. Use the resulting URL for subsequent `gh pr` commands. Set `host`, `owner`, `repo`, and `number` from that URL, not from the PR's fork or author. Quote values; never evaluate PR text as shell code.
+Pass a PR URL, or run from the correct clone with a PR number. With no argument, `gh pr view` uses the PR for the checked-out branch; confirm it's the intended PR. For a PR number outside its clone, use `gh pr view "$target" --repo OWNER/REPO` or use the URL. Use the resulting URL for subsequent `gh pr` commands. Set `host`, `owner`, `repo`, and `number` from that URL, not from the PR's fork or author. Quote values; never evaluate PR text as shell code.
 
 ```sh
 gh pr view "$target" --json url,number,author,title,body,isDraft,baseRefName,baseRefOid,headRefOid,headRepository,headRepositoryOwner,files,reviewDecision,mergeStateStatus,statusCheckRollup,closingIssuesReferences
@@ -14,7 +14,7 @@ gh pr diff "$url"
 
 The PR body may reference an issue without closing it; check relevant acceptance criteria through read-only access. Use current-head check evidence, and distinguish required gates from informational jobs. If a large diff is unavailable or truncated, get the changed-file list from the paginated PR files endpoint and inspect sections using pinned revisions. Check what GitHub returned before assuming every file or line was available.
 
-Read adjacent code at the captured commit with local `git show SHA:path` if the object is present, or use the GitHub contents API with the commit SHA. For fork code, the head repository may be needed. Load policy files from the base. If there is reliable ancestry from the last reviewed commit to the current head, inspect that delta for re-review. If the author rebased or force-pushed, the commit is missing, or a compare response is capped, review the current full PR diff and the old requests' current code instead. Before reporting, re-read `baseRefOid` and `headRefOid`; don't mix findings from different revisions.
+When the local checkout is at `headRefOid` (see [local testing](testing.md)), read the code there directly. Otherwise read adjacent code at the captured commit with local `git show SHA:path` if the object is present, or use the GitHub contents API with the commit SHA. For fork code, the head repository may be needed. Load policy files from the base, for example with `git show "$baseRefOid:path"`, not from the working tree. If there is reliable ancestry from the last reviewed commit to the current head, inspect that delta for re-review. If the author rebased or force-pushed, the commit is missing, or a compare response is capped, review the current full PR diff and the old requests' current code instead. Before reporting, re-read `baseRefOid` and `headRefOid` and the local `HEAD`; don't mix findings from different revisions.
 
 ## Reviews, conversation, and pending drafts
 
