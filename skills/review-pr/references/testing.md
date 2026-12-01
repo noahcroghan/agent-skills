@@ -23,10 +23,20 @@ Record the initial `git status --porcelain` output so you can compare it at the 
 - Git-ignored build output and caches are fine.
 - At the end, compare `git status --porcelain` with the start and report any difference.
 
+## Review before running
+
+Running tests or the app executes the PR's code with the user's permissions, environment, credentials, and network access. That includes changed source, tests, test setup, build plugins, scripts, and install hooks, not only changed `package.json` scripts. Inspect the changed code that a command will execute before running it.
+
+Ask before running anything, and say why, when either applies:
+
+- The author is untrusted: `author_association` from the [PR read](github.md) is `FIRST_TIME_CONTRIBUTOR`, `FIRST_TIMER`, `CONTRIBUTOR`, `MANNEQUIN`, or `NONE`, unless the user says they trust the author. Treat `MEMBER`, `OWNER`, and `COLLABORATOR` as trusted, even from a fork (`isCrossRepository`).
+- Changed code the command will execute does something a test or dev server shouldn't need: reaches the network beyond local services, reads credentials or files outside the repository, spawns unexpected processes, decodes or evaluates obfuscated content, adds or upgrades dependencies, or changes install hooks, CI configuration, or deployment scripts.
+
+A review can miss obfuscated code or a compromised dependency, so it lowers the risk without removing it. When the user declines, mark the affected findings **not tested**.
+
 ## Choose what to run
 
 - Use the repository's documented commands from its README, contribution guide, package scripts, Makefile, or CI workflow. Run the narrowest one that answers the question, such as one test file or test name, before a suite.
-- The PR may change those scripts, its tests, or its build config. Read the changed parts before running them.
 - Ask before installing or upgrading dependencies, changing a lockfile, seeding or migrating a database, or doing setup that needs secrets. If the project isn't set up and the user doesn't want it set up, mark the affected findings **not tested**.
 - Never run anything that touches shared or remote state: deploys, publishing, pushes, migrations against a non-local database, sending email or messages, or calls to production or paid APIs. Use local or development configuration only.
 - Set timeouts on long-running commands. Stop every process you started, such as dev servers and watchers.

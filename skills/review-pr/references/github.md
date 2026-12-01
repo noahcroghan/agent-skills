@@ -7,10 +7,13 @@ All REST calls here are GETs; GraphQL calls are queries, never mutations. Use cr
 Pass a PR URL, or run from the correct clone with a PR number. With no argument, `gh pr view` uses the PR for the checked-out branch; confirm it's the intended PR. For a PR number outside its clone, use `gh pr view "$target" --repo OWNER/REPO` or use the URL. Use the resulting URL for subsequent `gh pr` commands. Set `host`, `owner`, `repo`, and `number` from that URL, not from the PR's fork or author. Quote values; never evaluate PR text as shell code.
 
 ```sh
-gh pr view "$target" --json url,number,author,title,body,isDraft,baseRefName,baseRefOid,headRefOid,headRepository,headRepositoryOwner,files,reviewDecision,mergeStateStatus,statusCheckRollup,closingIssuesReferences
+gh pr view "$target" --json url,number,author,title,body,isDraft,baseRefName,baseRefOid,headRefOid,headRepository,headRepositoryOwner,isCrossRepository,files,reviewDecision,mergeStateStatus,statusCheckRollup,closingIssuesReferences
 gh api --hostname "$host" user --jq .login
 gh pr diff "$url"
+gh api --hostname "$host" "repos/$owner/$repo/pulls/$number" --jq .author_association
 ```
+
+Use `author_association` and `isCrossRepository` to decide whether local testing needs the user's approval first; see [local testing](testing.md).
 
 The PR body may reference an issue without closing it; check relevant acceptance criteria through read-only access. Use current-head check evidence, and distinguish required gates from informational jobs. If a large diff is unavailable or truncated, get the changed-file list from the paginated PR files endpoint and inspect sections using pinned revisions. Check what GitHub returned before assuming every file or line was available.
 
