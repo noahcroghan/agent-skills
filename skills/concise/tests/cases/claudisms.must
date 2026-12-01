@@ -1,0 +1,34 @@
+Jenkins
+GitHub Actions
+build-and-test
+14 min
+6 min
+57%
+test_payment_webhook
+1 in 8
+Stripe
+11
+AWS_DEPLOY_KEY
+NPM_TOKEN
+SENTRY_DSN
+8
+ARM64
+self-hosted
+release-arm64
+$40
+t4g.medium
+Jenkinsfile
+88
+112
+scripts/deploy.sh
+$BUILD_NUMBER
+$GITHUB_RUN_NUMBER
+docs/caf
+.github/workflows/ci.yml
+lint
+deploy
+main
+actions/cache@v4
+package-lock.json
+week
+?

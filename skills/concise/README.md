@@ -1,6 +1,6 @@
 # concise
 
-Rewrites the agent's entire previous response as tight bullet points: every important detail kept (results, numbers, paths, commands, caveats, open questions), nothing said twice, no filler.
+Rewrites the agent's entire previous response as tight bullet points: every important detail kept (results, numbers, paths, commands, caveats, open questions), nothing said twice, no filler. The output is plain ASCII and avoids every AI-writing tell on the [claudisms.ai](https://claudisms.ai/) banlist.
 
 ## Usage
 
@@ -20,6 +20,8 @@ In Claude Code, use `/concise`. Text after the command narrows the focus. The sk
 - Keeps meaningful hedges ("untested", "likely") and questions put to you.
 - Leads with the outcome, then details, caveats, and next steps, grouped under bold labels when long.
 - Drops preambles, narration, closing summaries that repeat the body, and sign-offs.
+- Outputs only printable ASCII: dashes, curly quotes, arrows, symbols, and emojis are replaced with ASCII or words. The one exception is a verbatim literal in backticks (a file name, identifier, or error message) that really contains non-ASCII.
+- Rewrites anything on the claudisms.ai banlist (a condensed copy is in `SKILL.md`) in plain words, including bold `**Term:**` bullet openers, "not just X, it's Y", and em dashes.
 
 ## Tests
 
@@ -29,10 +31,13 @@ In Claude Code, use `/concise`. Text after the command narrows the focus. The sk
 - `<case>.mustnot`: filler that must be gone
 - `<case>.once`: details that must appear exactly once
 - bullets only, and under 60% of the original word count
+- outside code: printable ASCII only, and no match for `tests/claudisms.txt`, the regex-checkable part of the banlist (metaphorical uses of common words like "shape" or "carry" need a human eye)
+
+`cases/claudisms.md` is a response stuffed with banned phrases, emojis, and non-ASCII characters.
 
 ```sh
 tests/run.sh
 PI_TEST_MODEL=claude-haiku-5-5 tests/run.sh debug-report
 ```
 
-The tests call a real model, so they cost tokens, and results can vary between runs.
+The banlist in `SKILL.md` and `tests/claudisms.txt` is a snapshot of claudisms.ai; the site keeps adding entries. The tests call a real model, so they cost tokens, and results can vary between runs.

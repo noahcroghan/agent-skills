@@ -1,0 +1,77 @@
+# Extended regexes (grep -Ei) for claudisms.ai banlist entries that are
+# unambiguous as plain text. Metaphorical uses of common words ("shape",
+# "carry", "moves", "points") can't be told apart from literal ones by a regex,
+# so they're left to review. Checked outside backtick code spans.
+sit(ting)? with
+arriving at
+coming back to
+brings (me|us) back to
+where I (landed|come down)
+what I keep (running into|noticing)
+can'?t stop thinking about
+(stuck|stayed) with me
+hit a nerve|struck a nerve|struck a chord
+the thing that got (to )?me
+what I didn'?t expect
+surprised me most|what struck me
+leave you with
+\bworth\b
+this matters|because it matters|that matters
+the point is
+the right (time|question|way|answer|tool|approach|call|fix|choice)
+\bhonest(ly)?\b
+what I want (you|people) to (see|take away)
+stays yours|yours to
+the tell\b
+(most|least) interesting
+the (whole|entire) [a-z]+
+the only [a-z]+ that
+the best thing you can do
+helps most|pays off most
+(hits|lands|strikes) (the )?hardest
+load-bearing
+\bquietly\b
+\b(un)?settled\b
+the engine\b
+\bphysics\b
+rides along|hands you|nobody handed|hand-wav
+earns? its keep|doing the (heavy )?(work|lifting)
+\bsubstrate\b
+bumped into
+seen this movie|been here before
+at the end of the day
+double-click
+\bunpack
+\bleverag(e|es|ed|ing)\b
+lean(s|ing)? into
+throughline
+lessons learned
+paradigm shift
+pressure-test|right-size|north star|true north|strategic imperative
+\bunderscor(e|es|ed|ing)\b
+\bfoster
+shed(s|ding)? light on
+pave the way
+\bpivotal\b
+transformative|game-changing|groundbreaking|cutting-edge
+\b(robust|seamless(ly)?|intricate|comprehensive|holistic)\b
+\bnavigat
+\brealm\b
+\blandscape\b
+\btestament\b
+\bdelve|dive into|deep dive
+\bharness
+it'?s (worth|important to) not(e|ing)
+when it comes to
+at its core
+this is where .* comes in
+let'?s (break it down|explore|dive)
+cannot be overstated
+broader trend|significant shift
+great question|love that you asked
+here'?s (where|the thing|the part|what)
+not (just|only) .*(,|;) (it'?s|but)
+key takeaways?
+^\s*---\s*$
+^\s*[-*] \*\*[^*]+:\*\*|^\s*[-*] \*\*[^*]+\*\*:
+^\s*[-*] (Note|Cause|Fix|Result|Summary|Bottom line|TL;?DR):

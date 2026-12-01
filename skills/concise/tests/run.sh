@@ -8,7 +8,9 @@
 #                   separate acceptable alternatives with " || ")
 #   <name>.mustnot  strings that must not appear
 #   <name>.once     strings that must appear exactly once (no repetition)
-# plus format checks (bullets only) and a length limit (< 60% of the original).
+# plus format checks (bullets only), plain ASCII outside code, no phrases from
+# claudisms.txt (the claudisms.ai banlist), and a length limit (< 60% of the
+# original).
 #
 # Usage: tests/run.sh [case ...]    (env: PI_TEST_MODEL to pick a model)
 set -uo pipefail
@@ -75,6 +77,18 @@ $(cat "$src")
 	# Bullets only: every non-blank line is a bullet, or a bold group label.
 	bad="$(grep -vE '^\s*$|^\s*[-*] |^\*\*[^*]+\*\*:?\s*$' "$result" || true)"
 	[ -n "$bad" ] && errors+=("non-bullet lines:"$'\n'"$bad")
+
+	# Prose only: drop fenced code blocks and `code spans`, which may quote
+	# literals verbatim (the skill's one exception to the rules below).
+	prose="$(awk '/^\s*```/ { fence = !fence; next } !fence' "$result" | sed 's/`[^`]*`//g')"
+
+	# ASCII only.
+	bad="$(printf '%s\n' "$prose" | LC_ALL=C grep -n $'[^\t -~]' || true)"
+	[ -n "$bad" ] && errors+=("non-ASCII characters:"$'\n'"$bad")
+
+	# claudisms.ai banlist (the regex-checkable part).
+	bad="$(printf '%s\n' "$prose" | grep -Eion -f <(grep -vE '^(#|$)' "$here/claudisms.txt") || true)"
+	[ -n "$bad" ] && errors+=("claudisms:"$'\n'"$bad")
 
 	before="$(wc -w <"$src" | tr -d ' ')"
 	after="$(wc -w <"$result" | tr -d ' ')"
