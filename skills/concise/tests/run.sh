@@ -10,10 +10,7 @@
 #   <name>.once     strings that must appear exactly once (no repetition)
 # plus format checks (bullets only) and a length limit (< 60% of the original).
 #
-# Usage: tests/run.sh [case ...]
-#   PI_TEST_MODEL=<pattern>   model to use (default: pi's default)
-#   CONCISE_VIA=template      invoke via the /concise prompt template in
-#                             ../../prompts instead of /skill:concise
+# Usage: tests/run.sh [case ...]    (env: PI_TEST_MODEL to pick a model)
 set -uo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -27,17 +24,9 @@ if [ ${#cases[@]} -eq 0 ]; then
 	for f in "$here"/cases/*.md; do cases+=("$(basename "$f" .md)"); done
 fi
 
-command="/skill:concise"
-tool_args=(--no-tools)
-if [ "${CONCISE_VIA:-}" = template ]; then
-	# The template tells the agent to read the skill from ~/.agents/skills.
-	command="/concise"
-	tool_args=(--tools read --no-prompt-templates --prompt-template "$skill/../../prompts/concise.md")
-fi
-
 pi_run() {
 	(cd "$out" && pi -p --no-skills --skill "$skill" --no-extensions --no-mcp \
-		--no-context-files "${tool_args[@]}" --session-dir "$out/sessions-$1" \
+		--no-context-files --no-tools --session-dir "$out/sessions-$1" \
 		${model_args[@]+"${model_args[@]}"} "${@:2}")
 }
 
@@ -53,7 +42,7 @@ $(cat "$src")
 </response>" >"$out/$name.seed.md"
 
 	# 2. Condense it.
-	pi_run "$name" -c "$command" >"$out/$name.out.md"
+	pi_run "$name" -c "/skill:concise" >"$out/$name.out.md"
 	result="$out/$name.out.md"
 	cat "$result"
 	echo

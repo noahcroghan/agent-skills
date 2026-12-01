@@ -1,6 +1,6 @@
 ---
 name: concise
-description: Rewrite the agent's entire previous response as concise, non-repetitive bullet points without losing important details. Use only when the user invokes /concise (or asks to make the last answer concise, a TL;DR, or bullets).
+description: Rewrite the agent's entire previous response as concise, non-repetitive bullet points without losing important details. Use only when the user invokes it (or asks to make the last answer concise, a TL;DR, or bullets).
 disable-model-invocation: true
 ---
 
@@ -17,7 +17,7 @@ Rewrite your **previous turn** as a tight bullet list. Same content, fewer words
 
 ## Rules
 
-1. **No new work.** Beyond loading this skill, don't call tools, re-check, re-run, add facts, or change conclusions. Only condense what was said.
+1. **No new work.** Don't call tools, re-check, re-run, add facts, or change conclusions. Only condense what was said.
 2. **Keep every important detail:**
    - the answer, result, or decision
    - numbers, versions, sizes, dates, limits

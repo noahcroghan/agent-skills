@@ -4,17 +4,14 @@ Rewrites the agent's entire previous response as tight bullet points: every impo
 
 ## Usage
 
-Run it right after a long response:
+Run it in pi right after a long response:
 
 ```text
-/concise
-/concise just the risks and open questions
+/skill:concise
+/skill:concise just the risks and open questions
 ```
 
-- **Claude Code:** `/concise` comes from the skill itself.
-- **pi:** `/concise` comes from the prompt template [`prompts/concise.md`](../../prompts/concise.md), which `scripts/link.sh` links into `~/.pi/agent/prompts/`. `/skill:concise` also works.
-
-Text after the command narrows the focus. The skill has `disable-model-invocation: true`, so the agent only uses it when you ask.
+In Claude Code, use `/concise`. Text after the command narrows the focus. The skill has `disable-model-invocation: true`, so the agent only uses it when you ask.
 
 ## What it does
 
@@ -26,7 +23,7 @@ Text after the command narrows the focus. The skill has `disable-model-invocatio
 
 ## Tests
 
-`tests/run.sh` runs end-to-end checks with pi. For each case in `tests/cases/`, it seeds a fresh session so that the agent's previous turn is the case text, runs the command, and checks the output:
+`tests/run.sh` runs end-to-end checks with pi. For each case in `tests/cases/`, it seeds a fresh session so that the agent's previous turn is the case text, runs `/skill:concise`, and checks the output:
 
 - `<case>.must`: details that must survive (`a || b` accepts either)
 - `<case>.mustnot`: filler that must be gone
@@ -34,8 +31,7 @@ Text after the command narrows the focus. The skill has `disable-model-invocatio
 - bullets only, and under 60% of the original word count
 
 ```sh
-tests/run.sh                          # via /skill:concise
-CONCISE_VIA=template tests/run.sh     # via the /concise prompt template
+tests/run.sh
 PI_TEST_MODEL=claude-haiku-5-5 tests/run.sh debug-report
 ```
 
