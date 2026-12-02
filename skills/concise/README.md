@@ -25,7 +25,7 @@ In Claude Code, use `/concise`. Text after the command narrows the focus. The sk
 
 ## Tests
 
-`tests/run.sh` runs end-to-end checks with pi. For each case in `tests/cases/`, it seeds a fresh session so that the agent's previous turn is the case text, runs `/skill:concise`, and checks the output:
+`tests/run.mjs` runs end-to-end checks with pi. It needs Node.js 18 or later and `pi` on `PATH`, and works on macOS, Linux, and Windows. For each case in `tests/cases/`, it seeds a fresh session so that the agent's previous turn is the case text, runs `/skill:concise`, and checks the output:
 
 - `<case>.must`: details that must survive (`a || b` accepts either)
 - `<case>.mustnot`: filler that must be gone
@@ -36,8 +36,10 @@ In Claude Code, use `/concise`. Text after the command narrows the focus. The sk
 `cases/claudisms.md` is a response stuffed with banned phrases, emojis, and non-ASCII characters.
 
 ```sh
-tests/run.sh
-PI_TEST_MODEL=claude-haiku-5-5 tests/run.sh debug-report
+node tests/run.mjs
+node tests/run.mjs debug-report
 ```
+
+Set `PI_TEST_MODEL` to pick a model, for example `PI_TEST_MODEL=claude-haiku-5-5 node tests/run.mjs` in a POSIX shell or `$env:PI_TEST_MODEL = "claude-haiku-5-5"` first in PowerShell.
 
 The banlist in `SKILL.md` and `tests/claudisms.txt` is a snapshot of claudisms.ai; the site keeps adding entries. The tests call a real model, so they cost tokens, and results can vary between runs.
