@@ -1,15 +1,15 @@
-# agent-skills
+# Agent Skills
 
-My personal [Agent Skills](https://agentskills.io/specification), used with [pi](https://github.com/badlogic/pi-mono), Claude Code, and other compatible agents.
+My personal [Agent Skills](https://agentskills.io/specification), primarily used with [pi](https://github.com/badlogic/pi-mono), [Claude Code](https://claude.com/product/claude-code), and other compatible agents.
 
 ## Skills
 
-| Skill | Description |
-| --- | --- |
-| [`ask-user-question`](skills/ask-user-question/) | Ask a short structured questionnaire instead of guessing, then wait for the reply. |
-| [`concise`](skills/concise/) | Rewrite the previous response as non-repetitive bullet points without losing details, in plain ASCII with no [claudisms](https://claudisms.ai/). |
-| [`markdown-autolint`](skills/markdown-autolint/) | Lint and clean up Markdown with `markdownlint` while preserving wording and meaning. |
-| [`review-pr`](skills/review-pr/) | Review other people's GitHub PRs, verify earlier feedback, and draft Conventional Comments without posting. |
+| Skill                                            | Description                                                                                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`ask-user-question`](skills/ask-user-question/) | Ask a short structured questionnaire instead of guessing, then wait for the reply.                                                               |
+| [`concise`](skills/concise/)                     | Rewrite the previous response as non-repetitive bullet points without losing details, in plain ASCII with no [claudisms](https://claudisms.ai/). |
+| [`markdown-autolint`](skills/markdown-autolint/) | Lint and clean up Markdown with `markdownlint` while preserving wording and meaning.                                                             |
+| [`review-pr`](skills/review-pr/)                 | Review other people's GitHub PRs, verify earlier feedback, and draft Conventional Comments without posting.                                      |
 
 ## Setup
 
