@@ -1,6 +1,6 @@
 # Agent Skills
 
-My personal [Agent Skills](https://agentskills.io/specification), primarily used with [pi](https://github.com/badlogic/pi-mono), [Claude Code](https://claude.com/product/claude-code), and other compatible agents.
+My personal [Agent Skills](https://agentskills.io/specification), primarily used with [pi](https://pi.dev), [Claude Code](https://claude.com/product/claude-code), and other compatible agents.
 
 ## Skills
 
