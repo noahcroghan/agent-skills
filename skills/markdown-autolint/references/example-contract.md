@@ -4,19 +4,19 @@
 
 ## Changes to reproduce
 
-| Change | Authority |
-| --- | --- |
-| Add `# Trailhead - Hiking Log CLI` and a blank line at the start | MD041 plus a title supplied by the expected output |
-| Convert the two standalone bold subsection labels to H3 | MD036 plus the surrounding H2 hierarchy |
-| Use one space after `-` instead of three | MD030; dash style is MD004 |
-| Reduce the nested unordered bullet indent from four spaces to two | MD007 |
-| Use one space after numbered markers, retaining sequential numbers | MD030 and MD029 |
-| Preserve long paragraphs and the long transcript line without wrapping | Explicit MD013 exception |
-| Replace pasted non-breaking spaces and extra separator spaces with normal spaces | Example-supported cleanup, not a markdownlint rule |
-| Add `json`, `py`, and `sh` fence labels | MD040 requires labels; their selection comes from content |
-| Expand the small JSON illustration using two-space indentation | Example-supported cleanup, not a markdownlint rule |
-| Remove the final blank line inside the Python fence | Example-supported cleanup, not a markdownlint rule |
-| Put a newline between `$ trailhead run summary` and its attached output | Example-supported transcript cleanup, not a markdownlint rule |
+| Change                                                                           | Authority                                                     |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Add `# Trailhead - Hiking Log CLI` and a blank line at the start                 | MD041 plus a title supplied by the expected output            |
+| Convert the two standalone bold subsection labels to H3                          | MD036 plus the surrounding H2 hierarchy                       |
+| Use one space after `-` instead of three                                         | MD030; dash style is MD004                                    |
+| Reduce the nested unordered bullet indent from four spaces to two                | MD007                                                         |
+| Use one space after numbered markers, retaining sequential numbers               | MD030 and MD029                                               |
+| Preserve long paragraphs and the long transcript line without wrapping           | Explicit MD013 exception                                      |
+| Replace pasted non-breaking spaces and extra separator spaces with normal spaces | Example-supported cleanup, not a markdownlint rule            |
+| Add `json`, `py`, and `sh` fence labels                                          | MD040 requires labels; their selection comes from content     |
+| Expand the small JSON illustration using two-space indentation                   | Example-supported cleanup, not a markdownlint rule            |
+| Remove the final blank line inside the Python fence                              | Example-supported cleanup, not a markdownlint rule            |
+| Put a newline between `$ trailhead run summary` and its attached output          | Example-supported transcript cleanup, not a markdownlint rule |
 
 ## Important boundaries
 

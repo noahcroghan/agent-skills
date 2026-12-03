@@ -1,0 +1,21 @@
+{
+  // Matches Prettier's Markdown output; Prettier owns formatting, markdownlint catches the rest.
+  "config": {
+    "default": true,
+    "MD003": { "style": "atx" },
+    "MD004": { "style": "dash" },
+    "MD007": { "indent": 2 },
+    "MD010": { "code_blocks": false },
+    "MD013": false,
+    "MD029": { "style": "ordered" },
+    "MD046": { "style": "fenced" },
+    "MD048": { "style": "backtick" },
+    "MD049": { "style": "underscore" },
+    "MD050": { "style": "asterisk" },
+    "MD060": { "style": "aligned" }
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["CLAUDE.md", "skills/concise/tests/cases/**"],
+  "noBanner": true,
+  "noProgress": true
+}

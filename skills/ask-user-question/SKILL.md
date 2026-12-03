@@ -21,7 +21,7 @@ Do **not** ask when:
 - The answer can be found by reading the code, docs, or config. Investigate first.
 - There is only one simple yes/no question. Just ask it in a sentence.
 
-Do your investigation *before* asking so the options are concrete and informed (real file names, real libraries in the repo, real constraints).
+Do your investigation _before_ asking so the options are concrete and informed (real file names, real libraries in the repo, real constraints).
 
 ## Rules
 
@@ -73,15 +73,15 @@ If there's only one question, drop the number: reply like `b`.
 
 Interpret the reply flexibly. Typical forms:
 
-| Reply | Meaning |
-| --- | --- |
-| `1a 2bc 3b` / `1a, 2b+c, 3b` / `a, bc, b` | Letter choices per question, in order |
-| `ok` / `rec` / `defaults` / `👍` | Accept every `(Recommended)` option |
-| `2: use SQLite instead` | Free-text answer for question 2 |
-| `1a 2b. Also keep it behind a flag` | Choices plus a note that applies globally |
-| `1a, rest your call` | Answered 1; you decide the rest (use your recommendations) |
-| Only some questions answered | Treat the others as **unresolved**, not as implied defaults |
-| Something unrelated, or "never mind" | They declined. Follow their new direction and don't re-ask |
+| Reply                                     | Meaning                                                     |
+| ----------------------------------------- | ----------------------------------------------------------- |
+| `1a 2bc 3b` / `1a, 2b+c, 3b` / `a, bc, b` | Letter choices per question, in order                       |
+| `ok` / `rec` / `defaults` / `👍`          | Accept every `(Recommended)` option                         |
+| `2: use SQLite instead`                   | Free-text answer for question 2                             |
+| `1a 2b. Also keep it behind a flag`       | Choices plus a note that applies globally                   |
+| `1a, rest your call`                      | Answered 1; you decide the rest (use your recommendations)  |
+| Only some questions answered              | Treat the others as **unresolved**, not as implied defaults |
+| Something unrelated, or "never mind"      | They declined. Follow their new direction and don't re-ask  |
 
 Then:
 
